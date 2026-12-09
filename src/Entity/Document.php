@@ -21,6 +21,11 @@ use Wexample\SymfonyHelpers\Entity\Traits\HasTitleTrait;
  * text — a segment, an annotation — points into it by character offsets, and a text
  * changed under them would make every one of them point at the wrong words. A
  * corrected text is a new document.
+ *
+ * One exception: the same source read again, better — an import's parser
+ * fixed —, through reread(). The document keeps what it is, its address with
+ * it, and its segments go with the old text: the reader gives the new ones.
+ * Nothing else may point into a document read again so.
  */
 #[ORM\Entity(repositoryClass: DocumentRepository::class)]
 #[ORM\Table(name: 'document')]
@@ -107,6 +112,19 @@ class Document extends AbstractEntity implements Stringable
     public function getContent(): string
     {
         return $this->content;
+    }
+
+    /**
+     * The text read again from its source, every segment removed with the old
+     * one (orphanRemoval): flush before adding the new segments, which take
+     * the same positions.
+     */
+    public function reread(string $content): static
+    {
+        $this->content = $content;
+        $this->segments->clear();
+
+        return $this;
     }
 
     /**
