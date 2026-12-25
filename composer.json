@@ -1,7 +1,7 @@
 {
   "name": "wexample/symfony-document",
   "description": "Documents kept for their text: a speech, an article, a transcribed podcast, dated, attributed to their source, their text fixed once written and cut into the passages of each voice",
-  "version": "7.0.3",
+  "version": "8.0.0",
   "type": "library",
   "license": "MIT",
   "autoload": {
@@ -17,8 +17,8 @@
   ],
   "require": {
     "php": ">=8.5",
-    "wexample/symfony-helpers": ">=20.1.0",
-    "wexample/symfony-person": ">=5.0.0"
+    "wexample/symfony-helpers": ">=21.0.0",
+    "wexample/symfony-person": ">=6.0.0"
   },
   "repositories": [
     {
